@@ -60,11 +60,35 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   }
 });
 
-// Show welcome message on first install
+// Migration: Convert old username/password to new users structure
 chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install') {
     // Open options page on first install
     chrome.runtime.openOptionsPage();
   }
+  
+  // Migrate old data structure to new multi-user structure
+  chrome.storage.local.get(['username', 'password', 'users'], (result) => {
+    // If old structure exists and new structure doesn't, migrate
+    if ((result.username || result.password) && !result.users) {
+      const users = [];
+      
+      if (result.username && result.password) {
+        users.push({
+          id: Date.now().toString(),
+          username: result.username,
+          password: result.password
+        });
+        
+        chrome.storage.local.set({
+          users: users,
+          defaultUserId: users[0].id
+        }, () => {
+          // Remove old structure
+          chrome.storage.local.remove(['username', 'password']);
+        });
+      }
+    }
+  });
 });
 

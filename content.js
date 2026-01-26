@@ -1,14 +1,26 @@
 // Auto-fill and submit login form
 (async function() {
-  // Get credentials from storage
-  const result = await chrome.storage.local.get(['username', 'password']);
-  const username = result.username || '';
-  const password = result.password || '';
-
-  if (!username || !password) {
-    console.log('Username or password not found in storage');
+  // Get credentials from storage (using new multi-user structure)
+  const result = await chrome.storage.local.get(['users', 'defaultUserId']);
+  const users = result.users || [];
+  const defaultUserId = result.defaultUserId;
+  
+  // Find default user or use first user
+  let defaultUser = null;
+  if (defaultUserId) {
+    defaultUser = users.find(u => u.id === defaultUserId);
+  }
+  if (!defaultUser && users.length > 0) {
+    defaultUser = users[0];
+  }
+  
+  if (!defaultUser || !defaultUser.username || !defaultUser.password) {
+    console.log('No default user credentials found in storage');
     return;
   }
+  
+  const username = defaultUser.username;
+  const password = defaultUser.password;
 
   // Wait for the form to be available
   function waitForElement(selector, timeout = 10000) {
