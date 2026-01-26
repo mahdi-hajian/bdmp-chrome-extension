@@ -1,5 +1,5 @@
 const LOGIN_URL = 'https://analytics.abriment.com/star/bdmp/production/account/login';
-const APP_URL = 'https://analytics.abriment.com/star/bdmp/production/bdmp/explore';
+const APP_URL = 'https://analytics.abriment.com/star/bdmp/production/bdmp/explore?embedded=true&drive=true';
 
 // Listen for web request responses to detect 401 errors
 chrome.webRequest.onHeadersReceived.addListener(

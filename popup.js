@@ -1,4 +1,4 @@
-const APP_URL = 'https://analytics.abriment.com/star/bdmp/production/bdmp/explore';
+const APP_URL = 'https://analytics.abriment.com/star/bdmp/production/bdmp/explore?embedded=true&drive=true';
 
 document.addEventListener('DOMContentLoaded', async () => {
   const statusDiv = document.getElementById('status');
