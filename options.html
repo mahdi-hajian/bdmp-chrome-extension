@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تنظیمات BDMP Auto Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      direction: rtl;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      padding: 40px;
+      margin-top: 50px;
+    }
+    
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      text-align: center;
+      font-size: 28px;
+    }
+    
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s;
+      direction: rtl;
+      font-family: inherit;
+    }
+    
+    .password-container input[type="password"],
+    .password-container input[type="text"] {
+      padding-right: 15px;
+      padding-left: 45px;
+    }
+    
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .password-container {
+      position: relative;
+    }
+    
+    .toggle-password {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: #666;
+      font-size: 20px;
+      padding: 8px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      transition: all 0.2s;
+      z-index: 10;
+      line-height: 1;
+    }
+    
+    .toggle-password:hover {
+      color: #333;
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+    
+    .toggle-password:active {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+    
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+    
+    button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    button[type="submit"]:active {
+      transform: translateY(0);
+    }
+    
+    .message {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 14px;
+      display: none;
+    }
+    
+    .message.success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+    
+    .message.error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      display: block;
+    }
+    
+    .info {
+      background-color: #e7f3ff;
+      border: 1px solid #b3d9ff;
+      color: #004085;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    
+    .info-icon {
+      display: inline-block;
+      margin-left: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚙️ تنظیمات لاگین خودکار</h1>
+    <p class="subtitle">اطلاعات ورود خود را وارد کنید</p>
+    
+    <div id="message" class="message"></div>
+    
+    <div class="info">
+      <strong>ℹ️ نکته:</strong> اطلاعات شما به صورت محلی در مرورگر ذخیره می‌شود و فقط برای لاگین خودکار استفاده می‌شود.
+    </div>
+    
+    <form id="settingsForm">
+      <div class="form-group">
+        <label for="username">نام کاربری:</label>
+        <input 
+          type="text" 
+          id="username" 
+          name="username" 
+          placeholder="نام کاربری خود را وارد کنید"
+          required
+          autocomplete="username"
+        >
+      </div>
+      
+      <div class="form-group">
+        <label for="password">کلمه عبور:</label>
+        <div class="password-container">
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            placeholder="کلمه عبور خود را وارد کنید"
+            required
+            autocomplete="current-password"
+          >
+          <button 
+            type="button" 
+            class="toggle-password" 
+            id="togglePassword"
+            aria-label="نمایش/مخفی کردن رمز عبور"
+          >
+            👁️
+          </button>
+        </div>
+      </div>
+      
+      <button type="submit">💾 ذخیره تنظیمات</button>
+    </form>
+  </div>
+  
+  <script src="options.js"></script>
+</body>
+</html>
+

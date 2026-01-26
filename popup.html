@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BDMP Auto Login</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      direction: rtl;
+    }
+    h2 {
+      margin-top: 0;
+      color: #333;
+    }
+    .status {
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+    }
+    .status.active {
+      background-color: #d4edda;
+      color: #155724;
+    }
+    .status.inactive {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    button.settings {
+      background-color: #6c757d;
+      margin-top: 5px;
+    }
+    button.settings:hover {
+      background-color: #5a6268;
+    }
+    .credentials-status {
+      font-size: 12px;
+      color: #666;
+      margin-top: 10px;
+      padding: 8px;
+      background-color: #f8f9fa;
+      border-radius: 4px;
+    }
+    .credentials-status.has-credentials {
+      color: #155724;
+      background-color: #d4edda;
+    }
+    .credentials-status.no-credentials {
+      color: #721c24;
+      background-color: #f8d7da;
+    }
+  </style>
+</head>
+<body>
+  <h2>BDMP Auto Login</h2>
+  <div id="status" class="status">در حال بررسی...</div>
+  <div id="credentialsStatus" class="credentials-status">در حال بررسی...</div>
+  <button id="openApp">باز کردن اپلیکیشن</button>
+  <button id="openSettings" class="settings">⚙️ تنظیمات</button>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
+

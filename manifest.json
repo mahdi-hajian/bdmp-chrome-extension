@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "BDMP Auto Login",
+  "version": "1.0.0",
+  "description": "Auto login extension for BDMP analytics",
+  "permissions": [
+    "webRequest",
+    "tabs",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://analytics.abriment.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://analytics.abriment.com/star/bdmp/production/account/login*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "BDMP Auto Login"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
+
