@@ -287,6 +287,28 @@
       <strong>ℹ️ نکته:</strong> می‌توانید چندین کاربر اضافه کنید و یکی را به عنوان پیش‌فرض انتخاب کنید. اطلاعات به صورت محلی در مرورگر ذخیره می‌شود.
     </div>
     
+    <!-- General Settings -->
+    <div class="add-user-section" style="margin-bottom: 30px;">
+      <h3>⚙️ تنظیمات عمومی</h3>
+      <form id="generalSettingsForm">
+        <div class="form-group">
+          <label for="warehouseId">Warehouse ID:</label>
+          <input 
+            type="text" 
+            id="warehouseId" 
+            name="warehouseId" 
+            placeholder="مثال: 32"
+            pattern="[0-9]+"
+            required
+          >
+          <small style="display: block; margin-top: 5px; color: #666; font-size: 12px;">
+            شناسه انبار (فقط عدد)
+          </small>
+        </div>
+        <button type="submit" class="btn-secondary" style="width: 100%;">💾 ذخیره تنظیمات عمومی</button>
+      </form>
+    </div>
+    
     <!-- Users List -->
     <div class="users-list" id="usersList">
       <h3 style="margin-bottom: 15px; color: #333;">کاربران ذخیره شده:</h3>

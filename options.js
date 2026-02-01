@@ -1,7 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('settingsForm');
+  const generalSettingsForm = document.getElementById('generalSettingsForm');
   const usernameInput = document.getElementById('username');
   const passwordInput = document.getElementById('password');
+  const warehouseIdInput = document.getElementById('warehouseId');
   const togglePasswordBtn = document.getElementById('togglePassword');
   const messageDiv = document.getElementById('message');
   const usersContainer = document.getElementById('usersContainer');
@@ -10,6 +12,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const submitBtn = document.getElementById('submitBtn');
   const cancelBtn = document.getElementById('cancelBtn');
   const setAsDefaultCheckbox = document.getElementById('setAsDefault');
+
+  // Load general settings
+  chrome.storage.local.get(['warehouseId'], (result) => {
+    if (result.warehouseId) {
+      warehouseIdInput.value = result.warehouseId;
+    } else {
+      // Default value
+      warehouseIdInput.value = '32';
+    }
+  });
+
+  // Handle general settings form submission
+  generalSettingsForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const warehouseId = warehouseIdInput.value.trim();
+    
+    if (!warehouseId || !/^\d+$/.test(warehouseId)) {
+      showMessage('لطفا یک عدد معتبر برای Warehouse ID وارد کنید', 'error');
+      return;
+    }
+    
+    chrome.storage.local.set({ warehouseId: warehouseId }, () => {
+      if (chrome.runtime.lastError) {
+        showMessage('خطا در ذخیره تنظیمات: ' + chrome.runtime.lastError.message, 'error');
+      } else {
+        showMessage('✅ تنظیمات عمومی با موفقیت ذخیره شد!', 'success');
+      }
+    });
+  });
 
   // Load and display users
   function loadUsers() {

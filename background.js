@@ -1,5 +1,14 @@
 const LOGIN_URL = 'https://analytics.abriment.com/star/bdmp/production/account/login';
-const APP_URL = 'https://analytics.abriment.com/star/bdmp/production/bdmp/explore?embedded=true&drive=true';
+
+// Build APP URL with warehouseId from storage
+function getAppUrl(callback) {
+  chrome.storage.local.get(['warehouseId'], (result) => {
+    const warehouseId = result.warehouseId || '32';
+    const encodedWarehouseId = encodeURIComponent(`[${warehouseId}]`);
+    const url = `https://analytics.abriment.com/star/bdmp/production/bdmp/explore?embedded=true&drive=true&warehouseid=${encodedWarehouseId}`;
+    callback(url);
+  });
+}
 
 // Listen for web request responses to detect 401 errors
 chrome.webRequest.onHeadersReceived.addListener(
@@ -68,7 +77,7 @@ chrome.runtime.onInstalled.addListener((details) => {
   }
   
   // Migrate old data structure to new multi-user structure
-  chrome.storage.local.get(['username', 'password', 'users'], (result) => {
+  chrome.storage.local.get(['username', 'password', 'users', 'warehouseId'], (result) => {
     // If old structure exists and new structure doesn't, migrate
     if ((result.username || result.password) && !result.users) {
       const users = [];
@@ -88,6 +97,11 @@ chrome.runtime.onInstalled.addListener((details) => {
           chrome.storage.local.remove(['username', 'password']);
         });
       }
+    }
+    
+    // Set default warehouseId if not exists
+    if (!result.warehouseId) {
+      chrome.storage.local.set({ warehouseId: '32' });
     }
   });
 });

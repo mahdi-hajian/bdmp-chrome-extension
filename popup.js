@@ -1,4 +1,12 @@
-const APP_URL = 'https://analytics.abriment.com/star/bdmp/production/bdmp/explore?embedded=true&drive=true';
+// Build APP URL with warehouseId from storage
+function getAppUrl(callback) {
+  chrome.storage.local.get(['warehouseId'], (result) => {
+    const warehouseId = result.warehouseId || '32';
+    const encodedWarehouseId = encodeURIComponent(`[${warehouseId}]`);
+    const url = `https://analytics.abriment.com/star/bdmp/production/bdmp/explore?embedded=true&drive=true&warehouseid=${encodedWarehouseId}`;
+    callback(url);
+  });
+}
 
 document.addEventListener('DOMContentLoaded', async () => {
   const statusDiv = document.getElementById('status');
@@ -69,8 +77,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Open app button
   openAppButton.addEventListener('click', () => {
-    chrome.tabs.create({ url: APP_URL });
-    window.close();
+    getAppUrl((url) => {
+      chrome.tabs.create({ url: url });
+      window.close();
+    });
   });
 
   // Open settings button
